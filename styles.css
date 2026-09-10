@@ -1,0 +1,782 @@
+/* ==========================================================================
+   EXAMEN INTEGRAL DE ECOGRAFÍA DOPPLER
+   Especialización en Ecosonografía Diagnóstica - Dra. Jhalnie D´Elias
+   Estética Formal: Fondo Blanco, Texto Negro, Tipografía Times New Roman
+   ========================================================================== */
+
+/* Reseteo y Tipografía Obligatoria */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: "Times New Roman", Times, Georgia, serif !important;
+}
+
+:root {
+    --bg-main: #ffffff;
+    --text-main: #000000;
+    --border-main: #000000;
+    --border-light: #cccccc;
+    --gray-bg: #f5f5f5;
+    --danger-color: #000000;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    line-height: 1.5;
+    font-size: 16px;
+    padding: 20px 10px;
+    min-height: 100vh;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+/* Permitir selección solo en inputs */
+input, textarea {
+    -webkit-user-select: text;
+    user-select: text;
+}
+
+.container {
+    max-width: 880px;
+    margin: 0 auto;
+    background-color: var(--bg-main);
+    border: 2px solid var(--border-main);
+    padding: 35px 40px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+/* Encabezado Institucional Académico */
+.academic-header {
+    text-align: center;
+    border-bottom: 2px solid var(--border-main);
+    padding-bottom: 18px;
+    margin-bottom: 25px;
+}
+
+.institution-tag {
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+.exam-title {
+    font-size: 25px;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin: 6px 0;
+    letter-spacing: 0.5px;
+}
+
+.docente-tag {
+    font-size: 16px;
+    font-style: italic;
+    margin-top: 4px;
+}
+
+.header-divider {
+    width: 60px;
+    height: 1px;
+    background-color: var(--border-main);
+    margin: 10px auto 0 auto;
+}
+
+/* Pasos / Pantallas */
+.step-section {
+    display: none;
+}
+
+.step-section.active {
+    display: block;
+}
+
+/* Instrucciones y Cajas de Texto */
+.section-intro {
+    font-size: 15px;
+    margin-bottom: 25px;
+    text-align: justify;
+    line-height: 1.6;
+}
+
+.formal-box {
+    border: 1px solid var(--border-main);
+    padding: 18px 22px;
+    margin-bottom: 25px;
+    background-color: var(--bg-main);
+}
+
+.formal-box h3 {
+    font-size: 17px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    border-bottom: 1px solid var(--border-main);
+    padding-bottom: 5px;
+}
+
+.formal-box ul {
+    padding-left: 24px;
+    font-size: 14.5px;
+    line-height: 1.7;
+}
+
+.formal-box li {
+    margin-bottom: 6px;
+}
+
+/* Formularios y Campos */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px 20px;
+    margin-bottom: 25px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group.full-width {
+    grid-column: span 2;
+}
+
+.form-group label {
+    font-weight: bold;
+    font-size: 14.5px;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.form-group label .required {
+    color: var(--text-main);
+}
+
+.form-control {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    border: 1px solid var(--border-main);
+    padding: 10px 12px;
+    font-size: 15px;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+.form-control:focus {
+    border-width: 2px;
+    background-color: #fafafa;
+}
+
+.form-hint {
+    font-size: 12px;
+    color: #444;
+    margin-top: 4px;
+    font-style: italic;
+}
+
+/* Botones */
+.btn-container {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 25px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    border: 2px solid var(--border-main);
+    padding: 11px 26px;
+    font-size: 15px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.btn:hover {
+    background-color: var(--text-main);
+    color: var(--bg-main);
+}
+
+.btn:active {
+    transform: translateY(1px);
+}
+
+.btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+}
+
+.btn-large {
+    padding: 14px 34px;
+    font-size: 16px;
+}
+
+/* Barra de Estado del Examen (Sticky) */
+.exam-status-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: var(--bg-main);
+    border: 1px solid var(--border-main);
+    border-bottom: 2px solid var(--border-main);
+    padding: 12px 18px;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.student-info-badge {
+    font-size: 14px;
+}
+
+.student-info-badge strong {
+    font-size: 15px;
+}
+
+.security-badge {
+    font-size: 12px;
+    font-weight: bold;
+    border: 1px solid var(--border-main);
+    padding: 3px 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Contenedor de Cronómetros */
+.timers-container {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.timer-box {
+    border: 1px solid var(--border-main);
+    padding: 5px 12px;
+    font-size: 13.5px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background-color: var(--bg-main);
+}
+
+.timer-box strong {
+    font-size: 16px;
+    letter-spacing: 1px;
+}
+
+.timer-box.timer-urgent {
+    background-color: #000000;
+    color: #ffffff;
+    border-color: #000000;
+}
+
+.progress-info {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* Barra de progreso de tiempo de la pregunta */
+.question-timer-progress-wrap {
+    width: 100%;
+    height: 5px;
+    background-color: #e0e0e0;
+    border: 1px solid var(--border-main);
+    margin-top: 8px;
+    overflow: hidden;
+}
+
+.question-timer-progress-bar {
+    height: 100%;
+    width: 100%;
+    background-color: #000000;
+    transition: width 1s linear;
+}
+
+/* Navegador Rápido de Preguntas */
+.questions-nav-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 20px;
+    padding: 12px;
+    border: 1px solid var(--border-main);
+    background-color: #fafafa;
+}
+
+.nav-q-btn {
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--border-main);
+    background-color: var(--bg-main);
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s ease;
+}
+
+.nav-q-btn:hover {
+    background-color: #eee;
+}
+
+.nav-q-btn.active-current {
+    outline: 2px solid var(--border-main);
+    font-size: 14px;
+    text-decoration: underline;
+}
+
+.nav-q-btn.answered {
+    background-color: var(--text-main);
+    color: var(--bg-main);
+}
+
+/* Bloque de Pregunta Activa */
+.question-block {
+    border: 2px solid var(--border-main);
+    padding: 24px 28px;
+    margin-bottom: 25px;
+    background-color: var(--bg-main);
+}
+
+.question-top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-main);
+    padding-bottom: 10px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.question-number-tag {
+    font-weight: bold;
+    font-size: 16px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.question-countdown-display {
+    font-size: 14px;
+    font-weight: bold;
+    border: 1px solid var(--border-main);
+    padding: 3px 10px;
+    background-color: #f8f8f8;
+}
+
+.question-countdown-display.urgent {
+    background-color: #000;
+    color: #fff;
+}
+
+.question-text {
+    font-size: 18px;
+    font-weight: bold;
+    line-height: 1.45;
+    margin-bottom: 22px;
+}
+
+.options-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.option-item {
+    display: flex;
+    align-items: flex-start;
+    padding: 12px 16px;
+    border: 1px solid var(--border-main);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    background-color: var(--bg-main);
+}
+
+.option-item:hover {
+    background-color: #f4f4f4;
+}
+
+.option-item input[type="radio"] {
+    margin-top: 4px;
+    margin-right: 14px;
+    accent-color: #000000;
+    cursor: pointer;
+    width: 17px;
+    height: 17px;
+}
+
+.option-text {
+    font-size: 16px;
+    line-height: 1.4;
+    cursor: pointer;
+    flex: 1;
+}
+
+.option-item.selected {
+    background-color: #000000;
+    color: #ffffff;
+    border-color: #000000;
+}
+
+.option-item.selected input[type="radio"] {
+    accent-color: #ffffff;
+}
+
+/* Navegación entre preguntas */
+.question-nav-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--border-main);
+    padding-top: 20px;
+    margin-top: 25px;
+    gap: 12px;
+}
+
+/* Pantalla de Descalificación / Sanción */
+.disqualification-card {
+    border: 4px solid var(--border-main);
+    padding: 35px 30px;
+    text-align: center;
+    margin-top: 15px;
+}
+
+.disqualification-title {
+    font-size: 26px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+    border-bottom: 2px solid var(--border-main);
+    padding-bottom: 10px;
+}
+
+.disqualification-score {
+    font-size: 46px;
+    font-weight: bold;
+    margin: 20px 0;
+}
+
+.disqualification-reason {
+    font-size: 17px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+    border: 1px solid var(--border-main);
+    padding: 15px 20px;
+    text-align: justify;
+    background-color: #fdfdfd;
+}
+
+.audit-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 25px 0;
+    font-size: 14.5px;
+    text-align: left;
+}
+
+.audit-table th, .audit-table td {
+    border: 1px solid var(--border-main);
+    padding: 8px 14px;
+}
+
+.audit-table th {
+    background-color: #f0f0f0;
+    font-weight: bold;
+    width: 40%;
+}
+
+/* Pantalla de Resultados y Acta Oficial */
+.results-card {
+    border: 2px solid var(--border-main);
+    padding: 30px 35px;
+    margin-top: 15px;
+}
+
+.acta-header {
+    text-align: center;
+    border-bottom: 2px solid var(--border-main);
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+.acta-title {
+    font-size: 22px;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-top: 6px;
+}
+
+.summary-score-box {
+    border: 2px solid var(--border-main);
+    padding: 20px;
+    text-align: center;
+    margin: 25px 0;
+}
+
+.final-grade {
+    font-size: 46px;
+    font-weight: bold;
+    margin: 5px 0;
+}
+
+.final-status {
+    font-size: 18px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    padding: 4px 12px;
+    display: inline-block;
+    border: 1px solid var(--border-main);
+    margin-top: 8px;
+}
+
+.breakdown-section {
+    margin-top: 30px;
+}
+
+.breakdown-section h3 {
+    font-size: 18px;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--border-main);
+    padding-bottom: 6px;
+    margin-bottom: 15px;
+}
+
+.review-item {
+    border: 1px solid var(--border-main);
+    padding: 14px 18px;
+    margin-bottom: 15px;
+    font-size: 14.5px;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    background-color: #ffffff;
+}
+
+.summary-score-box,
+.signatures-container,
+.audit-table,
+.acta-header {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+}
+
+/* Reglas vitales para que html2pdf genere documentos multi-página completos */
+.html2pdf__overlay {
+    position: absolute !important;
+    overflow: visible !important;
+    height: auto !important;
+    min-height: 100% !important;
+    bottom: auto !important;
+}
+
+.html2pdf__container {
+    position: absolute !important;
+    overflow: visible !important;
+    height: auto !important;
+    min-height: 100% !important;
+}
+
+.review-header {
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+    margin-bottom: 8px;
+    border-bottom: 1px dotted var(--border-light);
+    padding-bottom: 4px;
+}
+
+.review-answer-row {
+    margin: 4px 0;
+}
+
+.review-explanation {
+    margin-top: 8px;
+    font-style: italic;
+    background-color: #f7f7f7;
+    padding: 6px 10px;
+    border-left: 3px solid var(--border-main);
+}
+
+.signatures-container {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 50px;
+    padding-top: 30px;
+    border-top: 1px dashed var(--border-main);
+    text-align: center;
+}
+
+.signature-box {
+    width: 250px;
+}
+
+.signature-line {
+    border-top: 1px solid var(--border-main);
+    margin-bottom: 6px;
+}
+
+.signature-name {
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.signature-title {
+    font-size: 12px;
+    font-style: italic;
+}
+
+/* Modales */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 15px;
+}
+
+.modal-overlay.active {
+    display: flex;
+}
+
+.modal-content {
+    background-color: var(--bg-main);
+    border: 3px solid var(--border-main);
+    padding: 30px;
+    max-width: 580px;
+    width: 100%;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.modal-title {
+    font-size: 20px;
+    font-weight: bold;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--border-main);
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+
+.modal-body {
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+/* Pie de página y administración */
+.academic-footer {
+    text-align: center;
+    font-size: 12px;
+    margin-top: 30px;
+    border-top: 1px solid var(--border-main);
+    padding-top: 12px;
+    color: #444;
+}
+
+.admin-link {
+    cursor: pointer;
+    text-decoration: underline;
+    font-size: 11px;
+    margin-top: 6px;
+    display: inline-block;
+    color: #555;
+}
+
+/* Reglas de Impresión */
+@media print {
+    body {
+        padding: 0;
+        background: #fff;
+    }
+
+    .container {
+        border: none;
+        box-shadow: none;
+        padding: 0;
+        max-width: 100%;
+    }
+
+    .exam-status-bar,
+    .btn-container,
+    .question-nav-controls,
+    .questions-nav-grid,
+    .academic-footer,
+    .admin-link,
+    .modal-overlay,
+    .no-print {
+        display: none !important;
+    }
+
+    .results-card {
+        border: none;
+        padding: 0;
+    }
+
+    .breakdown-section {
+        page-break-before: auto;
+    }
+
+    .review-item {
+        page-break-inside: avoid;
+    }
+}
+
+/* Responsive */
+@media (max-width: 650px) {
+    .container {
+        padding: 20px 15px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-group.full-width {
+        grid-column: span 1;
+    }
+
+    .exam-status-bar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .timers-container {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .signatures-container {
+        flex-direction: column;
+        align-items: center;
+        gap: 30px;
+    }
+
+    .question-nav-controls {
+        flex-direction: column;
+    }
+
+    .question-nav-controls .btn {
+        width: 100%;
+    }
+}
