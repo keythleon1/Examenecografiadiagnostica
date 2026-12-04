@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Examen Integral de Ecografía Doppler - Especialización en Ecosonografía Diagnóstica</title>
+    <title>Ecosonografía Abdominal, Ocular, Cardíaca, Pediátrica y Pulmonar - Especialización en Ecosonografía Diagnóstica</title>
     <link rel="stylesheet" href="styles.css">
     <!-- Generador Directo de Archivos PDF Offline -->
     <script src="html2pdf.bundle.min.js"></script>
@@ -14,7 +14,7 @@
     <!-- Encabezado Institucional Permanente -->
     <header class="academic-header">
         <div class="institution-tag">Especialización en Ecosonografía Diagnóstica</div>
-        <h1 class="exam-title" id="displayExamTitle">Examen Integral de Ecografía Doppler</h1>
+        <h1 class="exam-title" id="displayExamTitle">Ecosonografía Abdominal, Ocular, Cardíaca, Pediátrica y Pulmonar</h1>
         <div class="docente-tag">Docente: Dra. Jhalnie D´Elias</div>
         <div class="header-divider"></div>
     </header>
@@ -28,9 +28,9 @@
             </p>
             <ul>
                 <li>Cada clave de acceso es de <strong>uso único y personal</strong>.</li>
-                <li>El examen consta de <strong>20 preguntas de selección simple</strong> de valoración clínica y física en Doppler.</li>
-                <li><strong>ESCALA DE CALIFICACIÓN (DEL 1 AL 10):</strong> La calificación final se evalúa en escala de <strong>1 a 10 puntos</strong>. Cada respuesta correcta pondera <strong>0.5 puntos</strong> (20 preguntas x 0.5 = 10 puntos máximos). La nota mínima de aprobación es de <strong>6.0 / 10 puntos</strong>.</li>
-                <li><strong>CRONÓMETRO Y TIEMPO DIVIDIDO:</strong> Dispone de un tiempo global improrrogable de <strong>30 minutos</strong>. Dicho tiempo está distribuido equitativamente a razón de <strong>1 minuto y 30 segundos (90 segundos) por cada pregunta</strong>. Al agotarse el tiempo de la pregunta, el sistema registrará su respuesta y avanzará automáticamente a la siguiente.</li>
+                <li>El examen consta de <strong>30 preguntas de selección simple</strong> distribuidas en 6 bloques temáticos (Abdominal, Ocular, Cardíaca, Transfontanelar, Cadera Pediátrica y Pulmonar/Diafragmática).</li>
+                <li><strong>ESCALA DE CALIFICACIÓN (DEL 1 AL 10):</strong> La calificación final se evalúa en escala de <strong>1 a 10 puntos</strong>. Cada respuesta correcta pondera <strong>1/3 de punto (&approx; 0.33 puntos)</strong> (30 preguntas / 3 = 10 puntos máximos). La nota mínima de aprobación es de <strong>6.0 / 10 puntos</strong> (18 aciertos).</li>
+                <li><strong>CRONÓMETRO Y TIEMPO DIVIDIDO:</strong> Dispone de un tiempo global improrrogable de <strong>45 minutos</strong>. Dicho tiempo está distribuido equitativamente a razón de <strong>1 minuto y 30 segundos (90 segundos) por cada pregunta</strong>. Al agotarse el tiempo de la pregunta, el sistema registrará su respuesta y avanzará automáticamente a la siguiente.</li>
                 <li><strong>MEDIDA DE SEGURIDAD ESTRICTA:</strong> Una vez iniciada la evaluación, no está permitido salir de la ventana, cambiar de pestaña, minimizar el navegador ni abrir aplicaciones externas. La detección de abandono causará la <strong>anulación y desaprobación automática inmediata (Calificación: 01 / 10)</strong>.</li>
             </ul>
         </div>
@@ -76,7 +76,7 @@
                 ATENCIÓN AL MÉDICO RESIDENTE: LEA CUIDADOSAMENTE ANTES DE EMPEZAR
             </p>
             <ul>
-                <li><strong>CONTROL DE CRONÓMETROS:</strong> El examen tiene una duración total de <strong>30:00 minutos</strong>. Cada pregunta cuenta con un contador individual de <strong>01:30 minutos (90 segundos)</strong> con avance programado.</li>
+                <li><strong>CONTROL DE CRONÓMETROS:</strong> El examen tiene una duración total de <strong>45:00 minutos</strong>. Cada pregunta cuenta con un contador individual de <strong>01:30 minutos (90 segundos)</strong> con avance programado.</li>
                 <li><strong>PROHIBICIÓN TOTAL DE SALIDA:</strong> Queda terminantemente prohibido salir de la pantalla, cambiar de pestaña, pulsar <code>Alt+Tab</code>, minimizar o acceder a cualquier otra aplicación (WhatsApp, navegadores, apuntes o calculadoras externas).</li>
                 <li><strong>SANCIÓN AUTOMÁTICA:</strong> Ante cualquier intento de abandono de la ventana, el examen finalizará al instante, registrando al residente con estado: <strong>"DESAPROBADO AUTOMÁTICAMENTE POR INFRACCIÓN DE SEGURIDAD"</strong> y nota de <strong>01 / 10 puntos</strong>.</li>
                 <li><strong>DISPOSITIVO:</strong> Asegúrese de una conexión estable y de cerrar previamente notificaciones y programas secundarios.</li>
@@ -106,9 +106,9 @@
             
             <!-- Cronómetros Duales -->
             <div class="timers-container">
-                <div class="timer-box" title="Tiempo total del examen (30 minutos)">
+                <div class="timer-box" title="Tiempo total del examen (45 minutos)">
                     <span>Total:</span>
-                    <strong id="globalTimerDisplay">30:00</strong>
+                    <strong id="globalTimerDisplay">45:00</strong>
                 </div>
                 <div class="timer-box" id="questionTimerBox" title="Tiempo asignado a esta pregunta (1m 30s)">
                     <span>Pregunta:</span>
@@ -117,7 +117,7 @@
             </div>
 
             <div class="progress-info">
-                Contestadas: <span id="answeredCount">0</span> / <span id="totalQuestionsCount">20</span>
+                Contestadas: <span id="answeredCount">0</span> / <span id="totalQuestionsCount">30</span>
             </div>
         </div>
 
@@ -128,7 +128,7 @@
 
         <!-- Navegador Rápido de Preguntas -->
         <div class="questions-nav-grid" id="questionsNavGrid" style="margin-top: 15px;">
-            <!-- Botones 1 al 20 generados por JS -->
+            <!-- Botones 1 al 30 generados por JS -->
         </div>
 
         <!-- Contenedor de la Pregunta Activa -->
@@ -150,7 +150,7 @@
             <div class="disqualification-title">EXAMEN ANULADO - DESAPROBADO AUTOMÁTICAMENTE</div>
             <div class="disqualification-score">CALIFICACIÓN: 01 / 10 PUNTOS</div>
             <div class="disqualification-reason">
-                <strong>MOTIVO DE LA SANCIÓN:</strong> Se detectó que intentó salir de la ventana del examen, cambiar de pestaña, minimizar el navegador o abrir otra aplicación. Por normativa de la cátedra de Ecografía Doppler, la evaluación queda anulada y desaprobada de forma inapelable.
+                <strong>MOTIVO DE LA SANCIÓN:</strong> Se detectó que intentó salir de la ventana del examen, cambiar de pestaña, minimizar el navegador o abrir otra aplicación. Por normativa de la cátedra de Ecosonografía Diagnóstica, la evaluación queda anulada y desaprobada de forma inapelable.
             </div>
 
             <table class="audit-table">
@@ -193,7 +193,7 @@
             <div class="acta-header">
                 <div class="institution-tag">Especialización en Ecosonografía Diagnóstica</div>
                 <div class="acta-title">ACTA DE RESULTADOS DE EVALUACIÓN ACADÉMICA</div>
-                <div class="docente-tag">Cátedra: Examen Integral de Ecografía Doppler | Docente: Dra. Jhalnie D´Elias</div>
+                <div class="docente-tag">Cátedra: Ecosonografía Abdominal, Ocular, Cardíaca, Pediátrica y Pulmonar | Docente: Dra. Jhalnie D´Elias</div>
             </div>
 
             <!-- Ficha del Residente -->
@@ -220,7 +220,7 @@
             <div class="summary-score-box">
                 <div style="font-size: 15px; text-transform: uppercase; letter-spacing: 1px;">Calificación Definitiva Obtenida (Escala 1 al 10)</div>
                 <div class="final-grade" id="resFinalScore">0.0 / 10 PUNTOS</div>
-                <div style="font-size: 16px; margin: 4px 0;" id="resPercentage">0% de Aciertos (0 de 20 correctas - 0.5 ptos c/u)</div>
+                <div style="font-size: 16px; margin: 4px 0;" id="resPercentage">0% de Aciertos (0 de 30 correctas - 0.33 ptos c/u)</div>
                 <div class="final-status" id="resFinalStatus">APROBADO</div>
             </div>
 
@@ -267,7 +267,7 @@
         <div class="modal-body">
             <p>¿Está completamente seguro de que desea enviar y finalizar su examen?</p>
             <p style="margin-top: 10px;">
-                Preguntas contestadas: <strong id="modalAnsweredCount">0</strong> de <strong id="modalTotalCount">20</strong>.
+                Preguntas contestadas: <strong id="modalAnsweredCount">0</strong> de <strong id="modalTotalCount">30</strong>.
             </p>
             <p id="modalUnansweredWarning" style="margin-top: 10px; font-style: italic; font-weight: bold;"></p>
             <p style="margin-top: 10px; font-size: 13px;">Una vez entregado, se calculará su calificación definitiva en escala del 1 al 10 y no podrá modificar sus respuestas.</p>

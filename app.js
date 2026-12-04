@@ -1,7 +1,7 @@
 /**
- * Lógica del Examen Integral de Ecografía Doppler
+ * Lógica del Examen - Ecosonografía Abdominal, Ocular, Cardíaca, Pediátrica y Pulmonar
  * Especialización en Ecosonografía Diagnóstica - Dra. Jhalnie D´Elias
- * Escala de Calificación: 1 al 10 | Cronómetro: 30 min (90 seg por pregunta)
+ * Escala de Calificación: 1 al 10 | Cronómetro: 45 min (90 seg por pregunta)
  * Descarga Directa en PDF + Fallback Nativo | Desbloqueo Admin Secreto: 4x 'K'
  */
 
@@ -23,7 +23,7 @@
         answers: {}, // { [questionId]: optionId }
         
         // Cronómetros
-        globalTimeRemaining: EXAM_CONFIG.totalSeconds, // 1800s (30m)
+        globalTimeRemaining: EXAM_CONFIG.totalSeconds, // 2700s (45m)
         questionTimeRemaining: EXAM_CONFIG.timePerQuestionSeconds, // 90s
         timerIntervalId: null,
 
@@ -351,7 +351,7 @@
     }
 
     // =========================================================================
-    // CRONÓMETROS: GLOBAL (30 MIN) Y POR PREGUNTA (90 SEG)
+    // CRONÓMETROS: GLOBAL (45 MIN) Y POR PREGUNTA (90 SEG)
     // =========================================================================
     function startDualTimer() {
         if (state.timerIntervalId) {
@@ -370,7 +370,7 @@
             if (state.globalTimeRemaining <= 0) {
                 state.globalTimeRemaining = 0;
                 clearInterval(state.timerIntervalId);
-                alert('¡El tiempo total de 30 minutos ha concluido! Su examen se enviará automáticamente.');
+                alert(`¡El tiempo total de ${EXAM_CONFIG.totalMinutes} minutos ha concluido! Su examen se enviará automáticamente.`);
                 finalizeAndScoreExam();
                 return;
             }
@@ -478,6 +478,13 @@
         `;
         qBlock.appendChild(topBar);
 
+        if (q.block) {
+            const blockBadge = document.createElement('div');
+            blockBadge.className = 'question-block-badge';
+            blockBadge.textContent = q.block;
+            qBlock.appendChild(blockBadge);
+        }
+
         const text = document.createElement('div');
         text.className = 'question-text';
         text.textContent = `${qNumber}. ${q.question}`;
@@ -504,7 +511,7 @@
 
             const textSpan = document.createElement('span');
             textSpan.className = 'option-text';
-            textSpan.textContent = `${opt.id}) ${opt.text}`;
+            textSpan.textContent = `${opt.id.toUpperCase()}) ${opt.text}`;
 
             optItem.appendChild(radio);
             optItem.appendChild(textSpan);
@@ -680,14 +687,15 @@
         const answeredCount = Object.keys(state.answers).length;
         const total = EXAM_QUESTIONS.length;
         const unanswered = total - answeredCount;
+        const ptsPerQ = (EXAM_CONFIG.totalPoints / total).toFixed(2);
 
         dom.modalAnsweredCount.textContent = answeredCount;
         dom.modalTotalCount.textContent = total;
 
         if (unanswered > 0) {
-            dom.modalUnansweredWarning.textContent = `Aviso: Aún tiene ${unanswered} pregunta(s) sin responder. Cada una pondera 0.5 puntos. Las omitidas sumarán 0 puntos.`;
+            dom.modalUnansweredWarning.textContent = `Aviso: Aún tiene ${unanswered} pregunta(s) sin responder. Cada respuesta correcta pondera ${ptsPerQ} puntos (1/3 pto). Las omitidas sumarán 0 puntos.`;
         } else {
-            dom.modalUnansweredWarning.textContent = 'Ha contestado las 20 preguntas del examen.';
+            dom.modalUnansweredWarning.textContent = `Ha contestado las ${total} preguntas del examen.`;
         }
 
         dom.submitConfirmModal.classList.add('active');
@@ -710,6 +718,8 @@
 
         let correctCount = 0;
         const reviewDetails = [];
+        const totalQuestions = EXAM_QUESTIONS.length;
+        const pointsPerQuestion = EXAM_CONFIG.totalPoints / totalQuestions;
 
         EXAM_QUESTIONS.forEach(q => {
             const studentSelected = state.answers[q.id] || null;
@@ -723,20 +733,20 @@
 
             reviewDetails.push({
                 questionId: q.id,
+                block: q.block || '',
                 questionText: q.question,
                 studentSelectedId: studentSelected,
-                studentSelectedText: selectedOptObj ? `${selectedOptObj.id}) ${selectedOptObj.text}` : 'No contestada',
+                studentSelectedText: selectedOptObj ? `${selectedOptObj.id.toUpperCase()}) ${selectedOptObj.text}` : 'No contestada',
                 correctAnswerId: q.correctAnswer,
-                correctAnswerText: `${correctOptObj.id}) ${correctOptObj.text}`,
+                correctAnswerText: `${correctOptObj.id.toUpperCase()}) ${correctOptObj.text}`,
                 isCorrect: isCorrect,
-                pointsEarned: isCorrect ? EXAM_CONFIG.pointsPerQuestion : 0,
+                pointsEarned: isCorrect ? pointsPerQuestion : 0,
                 explanation: q.explanation
             });
         });
 
-        const totalQuestions = EXAM_QUESTIONS.length;
-        const rawScore = correctCount * EXAM_CONFIG.pointsPerQuestion;
-        const finalScore = rawScore === 0 ? 1.0 : rawScore;
+        const rawScore = (correctCount * EXAM_CONFIG.totalPoints) / totalQuestions;
+        const finalScore = Math.max(1.0, rawScore);
         const percentage = Math.round((correctCount / totalQuestions) * 100);
         const isApproved = finalScore >= EXAM_CONFIG.minPassingScore;
         const statusText = isApproved ? 'APROBADO' : 'REPROBADO';
@@ -768,8 +778,9 @@
         dom.sigStudentName.textContent = `${data.student.nombre} ${data.student.apellido}`;
         dom.sigStudentCedula.textContent = data.student.cedula;
 
+        const ptsPerQ = (EXAM_CONFIG.totalPoints / data.totalQuestions).toFixed(2);
         dom.resFinalScore.textContent = `${data.score} / ${EXAM_CONFIG.totalPoints}.0 PUNTOS`;
-        dom.resPercentage.textContent = `${data.percentage}% de Aciertos (${data.correctCount} de ${data.totalQuestions} correctas - 0.5 ptos c/u)`;
+        dom.resPercentage.textContent = `${data.percentage}% de Aciertos (${data.correctCount} de ${data.totalQuestions} correctas - ${ptsPerQ} ptos c/u)`;
         dom.resFinalStatus.textContent = data.statusText;
 
         dom.resultsBreakdownContainer.innerHTML = '';
@@ -777,28 +788,47 @@
             const itemBox = document.createElement('div');
             itemBox.className = 'review-item';
 
+            if (item.block) {
+                const blockTag = document.createElement('div');
+                blockTag.className = 'review-block-tag';
+                blockTag.textContent = item.block;
+                itemBox.appendChild(blockTag);
+            }
+
+            const earnedPts = typeof item.pointsEarned === 'number' ? item.pointsEarned : (EXAM_CONFIG.totalPoints / data.totalQuestions);
             const header = document.createElement('div');
             header.className = 'review-header';
-            header.innerHTML = `
-                <span>Pregunta ${index + 1}: ${item.questionText}</span>
-                <span>${item.isCorrect ? '✔ CORRECTA (+0.5 ptos)' : '✖ INCORRECTA (0.0 ptos)'}</span>
-            `;
+            const qTitleSpan = document.createElement('span');
+            qTitleSpan.textContent = `Pregunta ${index + 1}: ${item.questionText}`;
+            const qScoreSpan = document.createElement('span');
+            qScoreSpan.textContent = item.isCorrect ? `✔ CORRECTA (+${earnedPts.toFixed(2)} ptos)` : '✖ INCORRECTA (0.00 ptos)';
+            header.appendChild(qTitleSpan);
+            header.appendChild(qScoreSpan);
             itemBox.appendChild(header);
 
             const userAns = document.createElement('div');
             userAns.className = 'review-answer-row';
-            userAns.innerHTML = `<strong>Su respuesta:</strong> ${item.studentSelectedText}`;
+            const userLabel = document.createElement('strong');
+            userLabel.textContent = 'Su respuesta: ';
+            userAns.appendChild(userLabel);
+            userAns.appendChild(document.createTextNode(item.studentSelectedText));
             itemBox.appendChild(userAns);
 
             const correctAns = document.createElement('div');
             correctAns.className = 'review-answer-row';
-            correctAns.innerHTML = `<strong>Respuesta correcta:</strong> ${item.correctAnswerText}`;
+            const correctLabel = document.createElement('strong');
+            correctLabel.textContent = 'Respuesta correcta: ';
+            correctAns.appendChild(correctLabel);
+            correctAns.appendChild(document.createTextNode(item.correctAnswerText));
             itemBox.appendChild(correctAns);
 
             if (item.explanation) {
                 const exp = document.createElement('div');
                 exp.className = 'review-explanation';
-                exp.innerHTML = `<strong>Fundamento clínico/físico:</strong> ${item.explanation}`;
+                const expLabel = document.createElement('strong');
+                expLabel.textContent = 'Fundamento clínico/ecográfico: ';
+                exp.appendChild(expLabel);
+                exp.appendChild(document.createTextNode(item.explanation));
                 itemBox.appendChild(exp);
             }
 
@@ -823,7 +853,7 @@
         }
 
         const cedulaClean = (state.student.cedula || 'Residente').replace(/[^a-zA-Z0-9]/g, '_');
-        const filename = `Acta_Examen_Doppler_${cedulaClean}.pdf`;
+        const filename = `Acta_Examen_Ecosonografia_${cedulaClean}.pdf`;
 
         window.scrollTo(0, 0);
 
@@ -889,7 +919,7 @@
         }
 
         const cedulaClean = (state.student.cedula || 'Residente').replace(/[^a-zA-Z0-9]/g, '_');
-        const filename = `Acta_Descalificacion_Doppler_${cedulaClean}.pdf`;
+        const filename = `Acta_Descalificacion_Ecosonografia_${cedulaClean}.pdf`;
 
         window.scrollTo(0, 0);
 

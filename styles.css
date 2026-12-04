@@ -1,5 +1,5 @@
 /* ==========================================================================
-   EXAMEN INTEGRAL DE ECOGRAFÍA DOPPLER
+   EVALUACIÓN DE ECOSONOGRAFÍA ABDOMINAL, OCULAR, CARDÍACA, PEDIÁTRICA Y PULMONAR
    Especialización en Ecosonografía Diagnóstica - Dra. Jhalnie D´Elias
    Estética Formal: Fondo Blanco, Texto Negro, Tipografía Times New Roman
    ========================================================================== */
@@ -382,6 +382,27 @@ input, textarea {
 .question-countdown-display.urgent {
     background-color: #000;
     color: #fff;
+}
+
+.question-block-badge {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    border: 1px solid var(--border-main);
+    background-color: #f4f4f4;
+    padding: 4px 10px;
+    margin-bottom: 14px;
+}
+
+.review-block-tag {
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #333333;
+    margin-bottom: 6px;
 }
 
 .question-text {
